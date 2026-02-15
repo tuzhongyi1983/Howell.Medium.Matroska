@@ -17,8 +17,9 @@
 	</ItemGroup>
 	
 	<!-- Enables automatic NuGet push after packaging in Release mode. -->
-	<Target Name="PostBuildRelease" AfterTargets="Pack" Condition="'$(Configuration)' == 'Release'">
-		<Exec Command="dotnet nuget push $(ProjectDir)bin\$(Configuration)\$(PackageId).$(PackageVersion).nupkg -k \ -s https://www.nuget.org/api/v2/package" />
+	<!-- IMPORTANT: Set NUGET_API_KEY environment variable before building in Release mode -->
+	<Target Name="PostBuildRelease" AfterTargets="Pack" Condition="'$(Configuration)' == 'Release' AND '$(NUGET_API_KEY)' != ''">
+		<Exec Command="dotnet nuget push $(ProjectDir)bin\$(Configuration)\$(PackageId).$(PackageVersion).nupkg -k $(NUGET_API_KEY) -s https://www.nuget.org/api/v2/package" />
 	</Target>
 
 </Project>
